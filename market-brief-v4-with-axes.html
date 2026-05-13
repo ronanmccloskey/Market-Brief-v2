@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Brief — Combined Section 03 Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-card: #141414;
+    --bg-card-2: #1a1a1a;
+    --bg-elev: #1f1f1f;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.14);
+    --text: #ededed;
+    --text-2: #a8a8a8;
+    --text-3: #707070;
+    --red: #e24b4a;
+    --red-bg: rgba(226,75,74,0.12);
+    --green: #4ade80;
+    --green-bg: rgba(74,222,128,0.10);
+    --amber: #f5a524;
+    --amber-bg: rgba(245,165,36,0.10);
+    --blue: #5b9bf0;
+    --gray-bg: rgba(255,255,255,0.04);
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+  }
+
+  /* Brief header */
+  .brief-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; }
+  .brief-logo {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--red); display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 600; font-size: 20px; color: #fff;
+  }
+  .brief-title { font-family: var(--font-display); font-size: 32px; font-weight: 500; letter-spacing: -0.01em; }
+  .brief-date {
+    font-family: var(--font-mono); font-size: 12px; color: var(--text-3);
+    margin-top: 12px; letter-spacing: 0.04em;
+  }
+
+  /* Section headers */
+  .section { margin-top: 56px; }
+  .section-head {
+    display: flex; align-items: baseline; gap: 16px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+  }
+  .section-num { font-family: var(--font-mono); font-size: 13px; color: var(--text-3); letter-spacing: 0.05em; }
+  .section-title { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+  .section-meta {
+    margin-left: auto; font-family: var(--font-mono); font-size: 11px;
+    color: var(--text-3); letter-spacing: 0.04em;
+  }
+  .section-intro {
+    font-size: 14px; color: var(--text-2); line-height: 1.65;
+    margin: -8px 0 24px; max-width: 780px;
+  }
+
+  /* Breadth row */
+  .breadth-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px;
+  }
+  .metric-tile {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px;
+  }
+  .metric-label {
+    font-size: 11px; color: var(--text-3); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 8px;
+  }
+  .metric-value { font-family: var(--font-display); font-size: 28px; font-weight: 500; letter-spacing: -0.01em; }
+  .metric-value .unit { font-size: 16px; color: var(--text-2); margin-left: 2px; }
+  .metric-delta { margin-top: 6px; font-size: 12px; font-family: var(--font-mono); }
+
+  /* Sparkline layout — number left, mini chart right */
+  .metric-with-spark {
+    display: grid;
+    grid-template-columns: 1fr 64px;
+    gap: 10px;
+    align-items: center;
+  }
+  .metric-spark {
+    position: relative;
+    width: 100%;
+    height: 28px;
+  }
+  .delta-down { color: var(--red); }
+  .delta-up { color: var(--green); }
+  .delta-flat { color: var(--text-2); }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px 24px; margin-bottom: 16px;
+  }
+  .card-head {
+    display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px;
+  }
+  .card-title { font-family: var(--font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.005em; }
+  .card-sub { font-size: 12px; color: var(--text-3); margin-top: 3px; }
+  .pill {
+    font-size: 11px; padding: 4px 10px; border-radius: 999px; font-weight: 500;
+    font-family: var(--font-mono); letter-spacing: 0.03em;
+  }
+  .pill-red { background: var(--red-bg); color: var(--red); }
+  .pill-green { background: var(--green-bg); color: var(--green); }
+  .pill-amber { background: var(--amber-bg); color: var(--amber); }
+
+  /* Volatility */
+  .vol-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
+  }
+  .vol-stat-label {
+    font-size: 11px; color: var(--text-3); text-transform: uppercase;
+    letter-spacing: 0.06em; margin-bottom: 6px;
+  }
+  .vol-stat-value { font-family: var(--font-mono); font-size: 18px; font-weight: 500; }
+  .vol-stat-change { font-family: var(--font-mono); font-size: 12px; margin-left: 6px; }
+
+  .chart-lg { position: relative; width: 100%; height: 240px; }
+  .chart-md { position: relative; width: 100%; height: 170px; }
+  .chart-sm { position: relative; width: 100%; height: 60px; }
+
+  /* Signal */
+  .signal {
+    margin-top: 16px; padding: 14px 16px;
+    background: var(--bg-card-2); border-left: 2px solid var(--red);
+    border-radius: 0 8px 8px 0; font-size: 13px; color: var(--text-2); line-height: 1.65;
+  }
+  .signal strong { color: var(--text); font-weight: 500; }
+
+  /* Heatmap */
+  .heatmap {
+    display: grid; grid-template-columns: repeat(11, 1fr); gap: 5px; margin-bottom: 18px;
+  }
+  .heat-tile {
+    padding: 14px 6px; border-radius: 6px; text-align: center; font-family: var(--font-mono);
+    cursor: default; transition: transform 0.15s;
+  }
+  .heat-tile:hover { transform: translateY(-1px); }
+  .heat-tile .ticker { font-size: 11px; font-weight: 500; opacity: 0.85; }
+  .heat-tile .val { font-size: 14px; font-weight: 500; margin-top: 4px; }
+  .h-up-3 { background: rgba(74,222,128,0.32); color: #d6f5e2; }
+  .h-up-2 { background: rgba(74,222,128,0.18); color: #b8ecc6; }
+  .h-up-1 { background: rgba(74,222,128,0.10); color: #9ddfaf; }
+  .h-flat { background: rgba(255,255,255,0.05); color: #b8b8b8; }
+  .h-dn-1 { background: rgba(226,75,74,0.14); color: #f0b8b7; }
+  .h-dn-2 { background: rgba(226,75,74,0.24); color: #f7c9c8; }
+  .h-dn-3 { background: rgba(226,75,74,0.38); color: #fcdcdb; }
+  .h-dn-4 { background: rgba(226,75,74,0.55); color: #ffffff; }
+
+  /* Rotation */
+  .rotation { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .rot-card {
+    padding: 14px 16px; background: var(--bg-card-2); border-radius: 8px; border-left: 2px solid;
+  }
+  .rot-card.leaders { border-left-color: var(--green); }
+  .rot-card.laggards { border-left-color: var(--red); }
+  .rot-label {
+    font-size: 10px; color: var(--text-3); text-transform: uppercase;
+    letter-spacing: 0.1em; font-weight: 500; margin-bottom: 6px;
+  }
+  .rot-body { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+  .rot-body strong { color: var(--text); font-weight: 500; }
+
+  /* ========== SECTOR FEATURE CARDS ========== */
+  .sector-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px 26px; margin-bottom: 16px;
+  }
+  .sector-head {
+    display: grid; grid-template-columns: 1fr auto; gap: 24px;
+    padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+    align-items: center;
+  }
+  .sector-id {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .sector-ticker-badge {
+    font-family: var(--font-mono); font-size: 13px; font-weight: 500;
+    padding: 6px 10px; border-radius: 6px;
+    background: var(--bg-elev); color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .sector-name { font-family: var(--font-display); font-size: 20px; font-weight: 500; }
+  .sector-perf-grid {
+    display: grid; grid-template-columns: repeat(4, auto); gap: 22px;
+    font-family: var(--font-mono);
+  }
+  .perf-cell { text-align: right; }
+  .perf-label {
+    font-size: 10px; color: var(--text-3); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-bottom: 4px;
+  }
+  .perf-val { font-size: 14px; font-weight: 500; }
+  .perf-val.pos { color: var(--green); }
+  .perf-val.neg { color: var(--red); }
+  .perf-val.day { font-size: 18px; }
+
+  .sector-driver-label {
+    font-family: var(--font-mono); font-size: 10px; color: var(--red);
+    letter-spacing: 0.12em; margin-bottom: 8px; text-transform: uppercase;
+  }
+  .sector-driver {
+    font-size: 14.5px; line-height: 1.7; color: var(--text); margin-bottom: 20px;
+  }
+  .sector-driver strong { font-weight: 500; }
+
+  .sector-news-label {
+    font-family: var(--font-mono); font-size: 10px; color: var(--text-3);
+    letter-spacing: 0.12em; margin: 22px 0 10px; text-transform: uppercase;
+  }
+
+  /* News story (within sector card) */
+  .news-item {
+    padding: 16px 18px; background: var(--bg-card-2); border-radius: 8px;
+    margin-bottom: 10px; border: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+  .news-item:hover { border-color: var(--border); }
+  .news-item:last-child { margin-bottom: 0; }
+  .news-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    margin-bottom: 8px;
+  }
+  .news-title {
+    font-family: var(--font-display); font-size: 15.5px; font-weight: 500;
+    line-height: 1.35; flex: 1;
+  }
+  .news-tickers {
+    display: flex; gap: 4px; flex-wrap: wrap; align-items: center;
+  }
+  .ticker-pill {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+    padding: 2px 7px; border-radius: 4px;
+    background: var(--bg-elev); color: var(--text-2);
+    border: 1px solid var(--border);
+  }
+  .ticker-pill.neg { color: var(--red); border-color: rgba(226,75,74,0.25); }
+  .ticker-pill.pos { color: var(--green); border-color: rgba(74,222,128,0.25); }
+  .news-body { font-size: 13px; color: var(--text-2); line-height: 1.65; margin-bottom: 8px; }
+  .news-body strong { color: var(--text); font-weight: 500; }
+  .news-source {
+    font-family: var(--font-mono); font-size: 10px; color: var(--text-3);
+    letter-spacing: 0.03em;
+  }
+  .news-source a { color: var(--blue); text-decoration: none; }
+  .news-source a:hover { text-decoration: underline; }
+
+  /* Quiet sectors */
+  .quiet-note {
+    padding: 14px 18px; background: var(--bg-card-2); border-radius: 8px;
+    font-size: 13px; color: var(--text-2); line-height: 1.6; margin-top: 12px;
+    border: 1px dashed var(--border);
+  }
+  .quiet-note strong { color: var(--text); font-weight: 500; }
+
+  /* Macro grid */
+  .macro-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;
+  }
+  .macro-tile {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 20px;
+  }
+  .macro-tile-head {
+    display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px;
+  }
+  .macro-tile-title { font-family: var(--font-display); font-size: 15px; font-weight: 500; }
+  .macro-tile-delta { font-family: var(--font-mono); font-size: 13px; font-weight: 500; }
+  .macro-tile-sub { font-size: 11px; color: var(--text-3); margin-bottom: 14px; }
+
+  /* Inline chart legend (for multi-series macro tiles) */
+  .chart-legend {
+    display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0 4px;
+    font-family: var(--font-mono); font-size: 10px; color: var(--text-2);
+  }
+  .chart-legend-item { display: flex; align-items: center; gap: 5px; }
+  .chart-legend-swatch {
+    width: 10px; height: 2px; border-radius: 1px;
+  }
+  .chart-legend-swatch.dashed {
+    background: repeating-linear-gradient(to right, currentColor 0 3px, transparent 3px 6px);
+    height: 2px;
+  }
+
+  .sent-row {
+    display: grid; grid-template-columns: 80px 1fr 40px;
+    gap: 10px; align-items: center; margin-bottom: 10px; font-size: 12px;
+  }
+  .sent-row:last-child { margin-bottom: 0; }
+  .sent-label { color: var(--text-3); font-size: 11px; }
+  .sent-track {
+    height: 5px; background: var(--gray-bg); border-radius: 3px; overflow: hidden; position: relative;
+  }
+  .sent-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+  .sent-val { font-family: var(--font-mono); font-weight: 500; text-align: right; font-size: 12px; }
+
+  /* Macro read */
+  .macro-read {
+    background: var(--bg-card-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 20px; margin-top: 6px;
+  }
+  .macro-read-label {
+    font-family: var(--font-mono); font-size: 10px; color: var(--red);
+    letter-spacing: 0.12em; margin-bottom: 8px; text-transform: uppercase;
+  }
+  .macro-read-body { font-size: 13.5px; line-height: 1.7; color: var(--text); }
+  .macro-read-body strong { font-weight: 500; }
+
+  /* Responsive */
+  @media (max-width: 760px) {
+    .container { padding: 24px 16px 56px; }
+    .breadth-row { grid-template-columns: repeat(2, 1fr); }
+    .vol-stats { grid-template-columns: repeat(2, 1fr); }
+    .heatmap { grid-template-columns: repeat(4, 1fr); }
+    .macro-grid { grid-template-columns: 1fr; }
+    .rotation { grid-template-columns: 1fr; }
+    .brief-title { font-size: 24px; }
+    .sector-head { grid-template-columns: 1fr; gap: 14px; }
+    .sector-perf-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .perf-cell { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="brief-header">
+    <div class="brief-logo">M</div>
+    <div class="brief-title">Daily Market Brief</div>
+  </div>
+  <div class="brief-date">TUE 12 MAY 2026 · 08:30 ET · MOCKUP — COMBINED SECTION 03</div>
+
+  <!-- ============================================ -->
+  <!-- SECTION 03 — INTERNALS, VOLATILITY, SECTORS -->
+  <!-- ============================================ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">03</div>
+      <div class="section-title">Market internals, volatility & sector flow</div>
+      <div class="section-meta">AS OF 16:00 ET</div>
+    </div>
+
+    <!-- BREADTH METRICS -->
+    <div class="breadth-row">
+      <div class="metric-tile">
+        <div class="metric-label">S&P above 200-day</div>
+        <div class="metric-with-spark">
+          <div>
+            <div class="metric-value">58<span class="unit">%</span></div>
+          </div>
+          <div class="metric-spark"><canvas id="sparkBreadth"></canvas></div>
+        </div>
+        <div class="metric-delta delta-down">▾ 6pp from peak</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">Adv / Dec (NYSE)</div>
+        <div class="metric-value">0.62</div>
+        <div class="metric-delta delta-down">1,180 up · 1,890 down</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">New highs − new lows</div>
+        <div class="metric-with-spark">
+          <div>
+            <div class="metric-value">−47</div>
+          </div>
+          <div class="metric-spark"><canvas id="sparkNhnl"></canvas></div>
+        </div>
+        <div class="metric-delta delta-down">82 highs · 129 lows</div>
+      </div>
+      <div class="metric-tile">
+        <div class="metric-label">RSP / SPY ratio (5d)</div>
+        <div class="metric-with-spark">
+          <div>
+            <div class="metric-value">−1.4<span class="unit">%</span></div>
+          </div>
+          <div class="metric-spark"><canvas id="sparkRspSpy"></canvas></div>
+        </div>
+        <div class="metric-delta delta-down">Narrow tape, mega-cap led</div>
+      </div>
+    </div>
+
+    <!-- VOLATILITY COMPLEX -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Volatility complex</div>
+          <div class="card-sub">Fear gauges across equities and rates</div>
+        </div>
+        <div class="pill pill-red">RISK-OFF BIAS</div>
+      </div>
+
+      <div class="vol-stats">
+        <div>
+          <div class="vol-stat-label">VIX</div>
+          <div class="vol-stat-value">21.4<span class="vol-stat-change delta-down">+18%</span></div>
+        </div>
+        <div>
+          <div class="vol-stat-label">VIX3M</div>
+          <div class="vol-stat-value">20.1<span class="vol-stat-change delta-down">+9%</span></div>
+        </div>
+        <div>
+          <div class="vol-stat-label">MOVE (rates)</div>
+          <div class="vol-stat-value">118<span class="vol-stat-change delta-down">+12%</span></div>
+        </div>
+        <div>
+          <div class="vol-stat-label">SKEW</div>
+          <div class="vol-stat-value">142<span class="vol-stat-change delta-flat">flat</span></div>
+        </div>
+      </div>
+
+      <div class="chart-lg"><canvas id="vixChart"></canvas></div>
+
+      <div class="signal">
+        <strong>Signal:</strong> VIX spot has crossed above VIX3M for the first time since February — the term structure has flipped into backwardation, the textbook signal of near-term stress dominating longer-dated calm. MOVE breaking 115 confirms the stress is fundamentally rate-driven, not equity-specific. SKEW remains elevated at 142, meaning institutions are still paying up for crash protection.
+      </div>
+    </div>
+
+    <!-- SECTOR HEATMAP -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Sector performance overview</div>
+          <div class="card-sub">GICS sectors · 1-day return · sorted high to low</div>
+        </div>
+        <div class="pill pill-amber">DEFENSIVE ROTATION</div>
+      </div>
+
+      <div class="heatmap">
+        <div class="heat-tile h-up-3"><div class="ticker">XLE</div><div class="val">+1.8</div></div>
+        <div class="heat-tile h-up-2"><div class="ticker">XLU</div><div class="val">+0.6</div></div>
+        <div class="heat-tile h-up-2"><div class="ticker">XLV</div><div class="val">+0.4</div></div>
+        <div class="heat-tile h-up-1"><div class="ticker">XLP</div><div class="val">+0.3</div></div>
+        <div class="heat-tile h-flat"><div class="ticker">XLB</div><div class="val">−0.1</div></div>
+        <div class="heat-tile h-dn-1"><div class="ticker">XLRE</div><div class="val">−0.4</div></div>
+        <div class="heat-tile h-dn-1"><div class="ticker">XLI</div><div class="val">−0.5</div></div>
+        <div class="heat-tile h-dn-2"><div class="ticker">XLF</div><div class="val">−0.8</div></div>
+        <div class="heat-tile h-dn-3"><div class="ticker">XLY</div><div class="val">−1.1</div></div>
+        <div class="heat-tile h-dn-3"><div class="ticker">XLC</div><div class="val">−1.3</div></div>
+        <div class="heat-tile h-dn-4"><div class="ticker">XLK</div><div class="val">−1.8</div></div>
+      </div>
+
+      <div class="rotation">
+        <div class="rot-card leaders">
+          <div class="rot-label">Leaders</div>
+          <div class="rot-body">Energy + defensives. Classic <strong>stagflation rotation</strong> — XLE on the oil shock, XLU/XLV/XLP catching duration-safety bids as growth fears mount.</div>
+        </div>
+        <div class="rot-card laggards">
+          <div class="rot-label">Laggards</div>
+          <div class="rot-body">Tech + comms led by INTC, MU, CRWV unwinds. <strong>Long-duration earnings</strong> most exposed to 10Y above 4.5%. Discretionary cracking as real wages turn negative.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============= FEATURED SECTORS ============= -->
+
+    <div class="sector-news-label" style="margin: 32px 0 16px; font-size: 11px; color: var(--text-2);">— FEATURED SECTORS —</div>
+
+    <!-- ENERGY -->
+    <div class="sector-card">
+      <div class="sector-head">
+        <div class="sector-id">
+          <div class="sector-ticker-badge">XLE</div>
+          <div>
+            <div class="sector-name">Energy</div>
+            <div class="card-sub">Day's strongest sector</div>
+          </div>
+        </div>
+        <div class="sector-perf-grid">
+          <div class="perf-cell"><div class="perf-label">Today</div><div class="perf-val pos day">+1.8%</div></div>
+          <div class="perf-cell"><div class="perf-label">1W</div><div class="perf-val pos">+3.4%</div></div>
+          <div class="perf-cell"><div class="perf-label">1M</div><div class="perf-val pos">+8.7%</div></div>
+          <div class="perf-cell"><div class="perf-label">YTD</div><div class="perf-val pos">+22.1%</div></div>
+        </div>
+      </div>
+
+      <div class="sector-driver-label">⬤ DRIVER READ</div>
+      <div class="sector-driver">
+        Energy led the tape as crude broke above $101/bbl after Trump declared the U.S.–Iran ceasefire on <strong>"life support"</strong> and rejected Tehran's counterproposal. The Strait of Hormuz remains effectively choked, embedding a structural premium into every barrel. Integrated majors (XOM, CVX) outperformed E&Ps as their downstream margins benefit from refined-product price stickiness. The cross-asset story matters too — the same dynamic driving XLE higher is what put the energy component of April CPI at <strong>+40% of the monthly inflation gain</strong>, creating the rates pressure crushing XLK.
+      </div>
+
+      <div class="sector-news-label">Stories driving the move</div>
+
+      <div class="news-item">
+        <div class="news-head">
+          <div class="news-title">WTI tops $101 as Iran peace talks collapse; Hormuz crunch deepens</div>
+          <div class="news-tickers">
+            <span class="ticker-pill pos">XOM</span>
+            <span class="ticker-pill pos">CVX</span>
+            <span class="ticker-pill pos">OXY</span>
+          </div>
+        </div>
+        <div class="news-body">
+          Crude surged more than 3% Tuesday — WTI above $101/bbl, Brent near $105 — after Trump declared the ceasefire on life support. Iran's counterproposal demanding sanctions relief and Hormuz concessions was rejected outright. <strong>JPMorgan analysts warn supply buffers are eroding and demand destruction is approaching</strong>, but stalled diplomacy suggests the energy shock has further to run before any resolution.
+        </div>
+        <div class="news-source">Source: <a href="#">CNBC</a> · <a href="#">TheStreet</a></div>
+      </div>
+
+      <div class="news-item">
+        <div class="news-head">
+          <div class="news-title">U.S.–China energy deal floated ahead of Beijing summit</div>
+          <div class="news-tickers">
+            <span class="ticker-pill pos">CHK</span>
+            <span class="ticker-pill pos">LNG</span>
+          </div>
+        </div>
+        <div class="news-body">
+          A potential deal for Beijing to resume purchases of U.S. crude and LNG is reportedly on the May 14–15 summit agenda. Tariffs imposed during the trade war have halted nearly all Chinese imports of U.S. oil and LNG — <strong>worth $8.4 billion in 2024</strong>. Restart would directly benefit LNG terminal operators and U.S. energy majors.
+        </div>
+        <div class="news-source">Source: <a href="#">Reuters</a></div>
+      </div>
+    </div>
+
+    <!-- TECHNOLOGY -->
+    <div class="sector-card">
+      <div class="sector-head">
+        <div class="sector-id">
+          <div class="sector-ticker-badge">XLK</div>
+          <div>
+            <div class="sector-name">Technology</div>
+            <div class="card-sub">Worst-performing sector</div>
+          </div>
+        </div>
+        <div class="sector-perf-grid">
+          <div class="perf-cell"><div class="perf-label">Today</div><div class="perf-val neg day">−1.8%</div></div>
+          <div class="perf-cell"><div class="perf-label">1W</div><div class="perf-val neg">−2.1%</div></div>
+          <div class="perf-cell"><div class="perf-label">1M</div><div class="perf-val pos">+5.2%</div></div>
+          <div class="perf-cell"><div class="perf-label">YTD</div><div class="perf-val pos">+11.8%</div></div>
+        </div>
+      </div>
+
+      <div class="sector-driver-label">⬤ DRIVER READ</div>
+      <div class="sector-driver">
+        Tech led the selloff as the hot April CPI print pushed the 10Y above 4.45%, <strong>mechanically repricing long-duration earnings lower</strong>. The damage concentrated in names that had run hardest into the print — chipmakers and AI-adjacent stocks took the brunt as positioning unwound. The deeper concern is what this means for AI capex commitments: if rates stay elevated and CPI keeps re-accelerating, the cost-of-capital math for hyperscaler buildouts gets harder, which directly affects the NVDA story heading into May 20 earnings. Semis (SOX/SMH) led the index lower, with software (IGV) holding up modestly better.
+      </div>
+
+      <div class="sector-news-label">Stories driving the move</div>
+
+      <div class="news-item">
+        <div class="news-head">
+          <div class="news-title">Chip rally reverses sharply on rate fears</div>
+          <div class="news-tickers">
+            <span class="ticker-pill neg">INTC −4.7%</span>
+            <span class="ticker-pill neg">MU −4.0%</span>
+            <span class="ticker-pill neg">CRWV −8%</span>
+          </div>
+        </div>
+        <div class="news-body">
+          Chipmakers led losses as profit-taking hit names that had run parabolic. INTC fell 4.3–4.7% after more than doubling in the prior month. MU dropped ~4% following Monday's record close. CRWV slumped ~8%. The selloff interrupted a record-setting run fueled by strong Q1 earnings across mega-cap tech, with the question now whether <strong>"higher for longer" rates compress multiples further</strong>.
+        </div>
+        <div class="news-source">Source: <a href="#">Yahoo Finance</a> · <a href="#">TheStreet</a></div>
+      </div>
+
+      <div class="news-item">
+        <div class="news-head">
+          <div class="news-title">First AI-built zero-day exploit discovered by Google</div>
+          <div class="news-tickers">
+            <span class="ticker-pill pos">CRWD</span>
+            <span class="ticker-pill pos">PANW</span>
+            <span class="ticker-pill pos">S</span>
+          </div>
+        </div>
+        <div class="news-body">
+          Google detected and stopped the first confirmed zero-day exploit built autonomously by AI — a <strong>"mass exploitation event"</strong> leveraging AI to discover an unknown vulnerability. The MIT Technology Review flagged it as a watershed moment: AI-powered hacking has crossed from concept to industrial-scale threat. Structurally bullish for AI-native security platforms (CRWD, PANW, S) as compliance costs and breach risk reprice across enterprise IT.
+        </div>
+        <div class="news-source">Source: <a href="#">MIT Technology Review</a></div>
+      </div>
+
+      <div class="news-item">
+        <div class="news-head">
+          <div class="news-title">Thinking Machines Lab unveils 'interaction models'</div>
+          <div class="news-tickers">
+            <span class="ticker-pill">AI</span>
+          </div>
+        </div>
+        <div class="news-body">
+          Mira Murati's TML broke its post-OpenAI silence with a research preview of <strong>interaction models</strong> — a new category of AI built for live, streaming collaboration across voice, video, and text simultaneously. The system processes input in 200ms chunks without turn-taking pauses. Positions itself as a deliberate counter to the agentic-first direction dominating the rest of the AI field — implications for the UX layer of AI applications and enterprise software valuations.
+        </div>
+        <div class="news-source">Source: <a href="#">The Rundown AI</a></div>
+      </div>
+    </div>
+
+    <!-- FINANCIALS -->
+    <div class="sector-card">
+      <div class="sector-head">
+        <div class="sector-id">
+          <div class="sector-ticker-badge">XLF</div>
+          <div>
+            <div class="sector-name">Financials</div>
+            <div class="card-sub">Pressured by curve dynamics</div>
+          </div>
+        </div>
+        <div class="sector-perf-grid">
+          <div class="perf-cell"><div class="perf-label">Today</div><div class="perf-val neg day">−0.8%</div></div>
+          <div class="perf-cell"><div class="perf-label">1W</div><div class="perf-val pos">+0.6%</div></div>
+          <div class="perf-cell"><div class="perf-label">1M</div><div class="perf-val pos">+2.9%</div></div>
+          <div class="perf-cell"><div class="perf-label">YTD</div><div class="perf-val pos">+7.4%</div></div>
+        </div>
+      </div>
+
+      <div class="sector-driver-label">⬤ DRIVER READ</div>
+      <div class="sector-driver">
+        Financials sold off in a counterintuitive way given rates rose. The story is the <strong>shape</strong> of the rate move — long end leading short end higher (curve steepening) is normally bank-friendly, but credit spreads widened 22 bps simultaneously, signaling rising default risk on the loan books. Insurance names (TRV, AIG) held up better than banks (JPM, BAC) since their float benefits from higher reinvestment yields. The Fed-dissent count hitting 1992 highs adds uncertainty: a divided FOMC is harder for banks to position around than a clear-direction one.
+      </div>
+
+      <div class="sector-news-label">Stories driving the move</div>
+
+      <div class="news-item">
+        <div class="news-head">
+          <div class="news-title">Fed rate-hike odds jump to 30% after hot CPI; dissent count hits 1992 high</div>
+          <div class="news-tickers">
+            <span class="ticker-pill neg">JPM</span>
+            <span class="ticker-pill neg">BAC</span>
+            <span class="ticker-pill neg">WFC</span>
+          </div>
+        </div>
+        <div class="news-body">
+          Tuesday's CPI surprise sent Fed rate-hike odds for 2026 to <strong>~30%</strong> per CME FedWatch, while bets on any rate cut this year evaporated entirely. The April FOMC meeting already ended with <strong>four dissents</strong> — most since 1992 — reflecting a deeply divided committee. With real wages negative on a 12-month basis and energy costs entrenched, the Fed faces a stagflationary bind. For banks, this means uncertain net interest margin trajectories and rising credit reserve risk.
+        </div>
+        <div class="news-source">Source: <a href="#">CNBC</a> · <a href="#">BLS</a></div>
+      </div>
+    </div>
+
+    <!-- HEALTHCARE -->
+    <div class="sector-card">
+      <div class="sector-head">
+        <div class="sector-id">
+          <div class="sector-ticker-badge">XLV</div>
+          <div>
+            <div class="sector-name">Healthcare</div>
+            <div class="card-sub">Defensive bid + breakthrough trial</div>
+          </div>
+        </div>
+        <div class="sector-perf-grid">
+          <div class="perf-cell"><div class="perf-label">Today</div><div class="perf-val pos day">+0.4%</div></div>
+          <div class="perf-cell"><div class="perf-label">1W</div><div class="perf-val pos">+0.9%</div></div>
+          <div class="perf-cell"><div class="perf-label">1M</div><div class="perf-val pos">+1.6%</div></div>
+          <div class="perf-cell"><div class="perf-label">YTD</div><div class="perf-val pos">+4.2%</div></div>
+        </div>
+      </div>
+
+      <div class="sector-driver-label">⬤ DRIVER READ</div>
+      <div class="sector-driver">
+        Healthcare caught a modest defensive bid as investors rotated out of long-duration tech. The sector's reliable cash flows and relative insulation from rates make it a classic late-cycle rotation destination. Within the sector, the HIV remission trial generated specific buzz around antiretroviral incumbents, though the multi-year commercialization timeline blunts near-term impact. Big pharma (LLY, MRK, JNJ) outperformed biotech (XBI) — the typical pattern when sentiment is risk-off, since biotech requires the very risk appetite that's draining out of growth equities.
+      </div>
+
+      <div class="sector-news-label">Stories driving the move</div>
+
+      <div class="news-item">
+        <div class="news-head">
+          <div class="news-title">Single HIV infusion shows remission up to 92 weeks in landmark trial</div>
+          <div class="news-tickers">
+            <span class="ticker-pill">GILD</span>
+            <span class="ticker-pill">ABBV</span>
+            <span class="ticker-pill">GSK</span>
+          </div>
+        </div>
+        <div class="news-body">
+          A single infusion of engineered HIV-fighting immune cells suppressed the virus to undetectable levels in a small trial. Patients who began antiretroviral therapy early saw <strong>remission lasting up to 92 weeks</strong> after switching to the infusion. Researchers cautioned the therapy remains years from widespread availability — but a durable single-shot HIV therapy would reshape the multi-billion-dollar antiretroviral drug market dominated by GILD, ABBV, and GSK.
+        </div>
+        <div class="news-source">Source: <a href="#">1440</a></div>
+      </div>
+    </div>
+
+    <!-- CONSUMER DISCRETIONARY -->
+    <div class="sector-card">
+      <div class="sector-head">
+        <div class="sector-id">
+          <div class="sector-ticker-badge">XLY</div>
+          <div>
+            <div class="sector-name">Consumer discretionary</div>
+            <div class="card-sub">Real wages turning negative</div>
+          </div>
+        </div>
+        <div class="sector-perf-grid">
+          <div class="perf-cell"><div class="perf-label">Today</div><div class="perf-val neg day">−1.1%</div></div>
+          <div class="perf-cell"><div class="perf-label">1W</div><div class="perf-val neg">−1.8%</div></div>
+          <div class="perf-cell"><div class="perf-label">1M</div><div class="perf-val neg">−0.9%</div></div>
+          <div class="perf-cell"><div class="perf-label">YTD</div><div class="perf-val pos">+1.2%</div></div>
+        </div>
+      </div>
+
+      <div class="sector-driver-label">⬤ DRIVER READ</div>
+      <div class="sector-driver">
+        Discretionary cracked on two compounding pressures. First, real average hourly wages slipped 0.5% on the month and turned negative on a 12-month basis for the first time in three years — <strong>inflation has fully erased wage gains</strong>, and discretionary spending is the first thing to give. Second, the housing market's frozen state (existing home sales +0.2% vs. +3% expected, prices at record highs) suppresses the wealth-effect spending that typically feeds retail and travel. Apparel and travel-exposed names led the decline; UA plunged ~19% on a wider-than-expected quarterly loss.
+      </div>
+
+      <div class="sector-news-label">Stories driving the move</div>
+
+      <div class="news-item">
+        <div class="news-head">
+          <div class="news-title">Spring housing market fizzles; existing home sales barely budge</div>
+          <div class="news-tickers">
+            <span class="ticker-pill neg">DHI</span>
+            <span class="ticker-pill neg">LEN</span>
+            <span class="ticker-pill pos">LOW</span>
+            <span class="ticker-pill pos">HD</span>
+          </div>
+        </div>
+        <div class="news-body">
+          Existing home sales rose just <strong>0.2% in April</strong> — far below the 3% gain expected after 30-year mortgage rates briefly dipped below 6% in late February. The Iran war pushed rates back above 6%. National median price hit $417,700 — an all-time April record. Bearish for homebuilders, but Citi remains constructive on LOW and HD on a "locked-in homeowner" renovation thesis.
+        </div>
+        <div class="news-source">Source: <a href="#">24/7 Wall St.</a> · <a href="#">Morning Brew</a></div>
+      </div>
+
+      <div class="news-item">
+        <div class="news-head">
+          <div class="news-title">Under Armour plunges 19% on wider-than-expected loss</div>
+          <div class="news-tickers">
+            <span class="ticker-pill neg">UA −19%</span>
+          </div>
+        </div>
+        <div class="news-body">
+          UA shares cratered after the apparel maker reported a wider-than-expected quarterly loss, with management citing softer discretionary spending and tariff-driven cost pressures. The miss adds to the negative read-through on consumer health, with apparel one of the categories showing tariff pass-through in April CPI (+0.6% MoM).
+        </div>
+        <div class="news-source">Source: <a href="#">Yahoo Finance</a></div>
+      </div>
+    </div>
+
+    <!-- QUIET SECTORS -->
+    <div class="quiet-note">
+      <strong>Quiet sectors today:</strong> Materials (XLB −0.1%), Real Estate (XLRE −0.4%), Industrials (XLI −0.5%), Utilities (XLU +0.6%), Staples (XLP +0.3%), Communications (XLC −1.3%). Communications worth flagging — the −1.3% move was driven by META and GOOGL trading in sympathy with XLK rather than sector-specific news.
+    </div>
+
+  </section>
+
+  <!-- ============================================ -->
+  <!-- SECTION 04 — MACRO DASHBOARD                -->
+  <!-- ============================================ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">04</div>
+      <div class="section-title">Macro dashboard</div>
+      <div class="section-meta">DAILY SNAPSHOT</div>
+    </div>
+
+    <div class="macro-grid">
+      <div class="macro-tile">
+        <div class="macro-tile-head">
+          <div class="macro-tile-title">Yield curve (2s10s)</div>
+          <div class="macro-tile-delta delta-down">+14 bps</div>
+        </div>
+        <div class="macro-tile-sub">Curve steepening — long end leading higher</div>
+        <div class="chart-md"><canvas id="yieldChart"></canvas></div>
+      </div>
+
+      <div class="macro-tile">
+        <div class="macro-tile-head">
+          <div class="macro-tile-title">Fed funds path (implied)</div>
+          <div class="macro-tile-delta delta-down">+45 bps shift</div>
+        </div>
+        <div class="macro-tile-sub">Cuts repriced out of 2026 entirely</div>
+        <div class="chart-legend">
+          <div class="chart-legend-item"><span class="chart-legend-swatch" style="background: #e24b4a;"></span>Today</div>
+          <div class="chart-legend-item"><span class="chart-legend-swatch dashed" style="color: #707070;"></span>1mo ago</div>
+        </div>
+        <div class="chart-md"><canvas id="fedChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="macro-grid">
+      <div class="macro-tile">
+        <div class="macro-tile-head">
+          <div class="macro-tile-title">Inflation trend</div>
+          <div class="macro-tile-delta delta-down">Re-accel</div>
+        </div>
+        <div class="macro-tile-sub">YoY % · last 11 months</div>
+        <div class="chart-legend">
+          <div class="chart-legend-item"><span class="chart-legend-swatch" style="background: #e24b4a;"></span>Headline</div>
+          <div class="chart-legend-item"><span class="chart-legend-swatch" style="background: #5b9bf0;"></span>Core</div>
+          <div class="chart-legend-item"><span class="chart-legend-swatch dashed" style="color: #f5a524;"></span>Supercore</div>
+        </div>
+        <div class="chart-md"><canvas id="cpiChart"></canvas></div>
+      </div>
+
+      <div class="macro-tile">
+        <div class="macro-tile-head">
+          <div class="macro-tile-title">Credit spreads (HY OAS)</div>
+          <div class="macro-tile-delta delta-down">+22 bps</div>
+        </div>
+        <div class="macro-tile-sub">High-yield risk premium widening</div>
+        <div class="chart-md"><canvas id="creditChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="macro-grid">
+      <div class="macro-tile">
+        <div class="macro-tile-head">
+          <div class="macro-tile-title">Dollar index (DXY)</div>
+          <div class="macro-tile-delta">98.4</div>
+        </div>
+        <div class="macro-tile-sub">Range-bound, modest bid on CPI</div>
+        <div class="chart-md"><canvas id="dxyChart"></canvas></div>
+      </div>
+
+      <div class="macro-tile">
+        <div class="macro-tile-head">
+          <div class="macro-tile-title">Sentiment pulse</div>
+          <div class="macro-tile-delta" style="color: var(--amber);">Neutral → fear</div>
+        </div>
+        <div class="macro-tile-sub">Weekly survey + composite gauges</div>
+
+        <div style="margin-top: 8px;">
+          <div class="sent-row">
+            <div class="sent-label">Fear & Greed</div>
+            <div class="sent-track"><div class="sent-fill" style="width: 38%; background: var(--amber);"></div></div>
+            <div class="sent-val">38</div>
+          </div>
+          <div class="sent-row">
+            <div class="sent-label">AAII bull</div>
+            <div class="sent-track"><div class="sent-fill" style="width: 28%; background: var(--red);"></div></div>
+            <div class="sent-val">28%</div>
+          </div>
+          <div class="sent-row">
+            <div class="sent-label">Put/call</div>
+            <div class="sent-track"><div class="sent-fill" style="width: 72%; background: var(--amber);"></div></div>
+            <div class="sent-val">1.18</div>
+          </div>
+          <div class="sent-row">
+            <div class="sent-label">NAAIM exp.</div>
+            <div class="sent-track"><div class="sent-fill" style="width: 64%; background: var(--green);"></div></div>
+            <div class="sent-val">64</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="macro-read">
+      <div class="macro-read-label">⬤ MACRO READ</div>
+      <div class="macro-read-body">
+        Curve steepening + credit spreads widening + VIX backwardation is the classic <strong>late-cycle stress signature</strong>. Fed pricing has now fully repriced from cuts to hold-with-hike-tail, and the sector tape is rotating defensively in real time. Watch HY OAS above <strong>380 bps</strong> and 10Y above <strong>4.5%</strong> as the next conviction thresholds — both would confirm the stagflation regime shift markets have so far refused to fully price.
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  Chart.defaults.color = '#a8a8a8';
+  Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+  Chart.defaults.font.size = 10;
+  Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
+
+  const gridColor = 'rgba(255,255,255,0.05)';
+  const tickColor = '#707070';
+
+  const baseOpts = {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { enabled: false } },
+    elements: { point: { radius: 0 } },
+    scales: {
+      x: { grid: { display: false }, border: { color: gridColor },
+           ticks: { color: tickColor, font: { size: 9 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 6 } },
+      y: { grid: { color: gridColor }, border: { display: false },
+           ticks: { color: tickColor, font: { size: 9 }, maxTicksLimit: 5, padding: 4 } }
+    }
+  };
+
+  // Sparkline options — no axes, no grid, minimal footprint
+  const sparkOpts = {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { enabled: false } },
+    elements: { point: { radius: 0 } },
+    scales: { x: { display: false }, y: { display: false } },
+    layout: { padding: 2 }
+  };
+
+  // ─────────────────────────────────────────────────
+  // Reference-line plugin — draws horizontal dashed lines at thresholds
+  // ─────────────────────────────────────────────────
+  const refLinePlugin = {
+    id: 'refLines',
+    afterDatasetsDraw(chart, args, opts) {
+      if (!opts || !opts.lines) return;
+      const { ctx, chartArea, scales } = chart;
+      const yScale = scales.y;
+      ctx.save();
+      opts.lines.forEach(line => {
+        const y = yScale.getPixelForValue(line.value);
+        if (y < chartArea.top || y > chartArea.bottom) return;
+        ctx.beginPath();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = line.color || 'rgba(255,255,255,0.25)';
+        ctx.lineWidth = 1;
+        ctx.moveTo(chartArea.left, y);
+        ctx.lineTo(chartArea.right, y);
+        ctx.stroke();
+        if (line.label) {
+          ctx.setLineDash([]);
+          ctx.font = '9px "JetBrains Mono", monospace';
+          ctx.fillStyle = line.color || 'rgba(255,255,255,0.45)';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(line.label, chartArea.right - 4, y - 2);
+        }
+      });
+      ctx.restore();
+    }
+  };
+  Chart.register(refLinePlugin);
+
+  // Helper: build dated labels going back N trading days from today
+  function daysAgoLabels(n) {
+    const out = []; const today = new Date(2026, 4, 12); // May 12 2026
+    for (let i = n - 1; i >= 0; i--) {
+      const d = new Date(today); d.setDate(d.getDate() - i);
+      out.push(d.toLocaleString('en', { month: 'short', day: 'numeric' }));
+    }
+    return out;
+  }
+
+  // ─────────────────────────────────────────────────
+  // SPARKLINES (axis-free, intentionally)
+  // ─────────────────────────────────────────────────
+
+  // Sparkline 1: S&P above 200-day — 6 months, declining from peak
+  const breadthData = [];
+  let bv = 84;
+  for (let i = 0; i < 60; i++) {
+    bv = bv + (i < 20 ? (Math.random() - 0.55) * 1.2
+              : i < 40 ? (Math.random() - 0.62) * 1.5
+              : (Math.random() - 0.7) * 1.8);
+    breadthData.push(Math.max(45, Math.min(88, Math.round(bv * 10) / 10)));
+  }
+  breadthData[breadthData.length - 1] = 58;
+  new Chart(document.getElementById('sparkBreadth'), {
+    type: 'line',
+    data: { labels: breadthData.map(() => ''),
+            datasets: [{ data: breadthData, borderColor: '#e24b4a',
+                         backgroundColor: 'rgba(226,75,74,0.10)', fill: true,
+                         borderWidth: 1.2, tension: 0.35 }] },
+    options: sparkOpts
+  });
+
+  // Sparkline 2: Net new highs minus new lows — 30 days, deteriorating
+  const nhnlData = [];
+  let nv = 45;
+  for (let i = 0; i < 30; i++) {
+    nv = nv - (i < 10 ? 0.5 : i < 20 ? 2.5 : 3.5) + (Math.random() - 0.5) * 8;
+    nhnlData.push(Math.round(nv));
+  }
+  nhnlData[nhnlData.length - 1] = -47;
+  new Chart(document.getElementById('sparkNhnl'), {
+    type: 'line',
+    data: { labels: nhnlData.map(() => ''),
+            datasets: [{ data: nhnlData, borderColor: '#e24b4a',
+                         backgroundColor: 'rgba(226,75,74,0.10)', fill: true,
+                         borderWidth: 1.2, tension: 0.3 }] },
+    options: sparkOpts
+  });
+
+  // Sparkline 3: RSP / SPY ratio — 60 days cumulative drift
+  const rspSpyData = [];
+  let rv = 0;
+  for (let i = 0; i < 60; i++) {
+    rv = rv - 0.04 + (Math.random() - 0.5) * 0.3;
+    rspSpyData.push(Math.round(rv * 10) / 10);
+  }
+  rspSpyData[rspSpyData.length - 1] = -1.4;
+  new Chart(document.getElementById('sparkRspSpy'), {
+    type: 'line',
+    data: { labels: rspSpyData.map(() => ''),
+            datasets: [{ data: rspSpyData, borderColor: '#e24b4a',
+                         backgroundColor: 'rgba(226,75,74,0.10)', fill: true,
+                         borderWidth: 1.2, tension: 0.35 }] },
+    options: sparkOpts
+  });
+
+  // ─────────────────────────────────────────────────
+  // LARGER CHARTS (with full axes + reference lines)
+  // ─────────────────────────────────────────────────
+
+  // VIX — 60 trading days, ref lines at 15 (complacency), 20 (elevated), 30 (panic)
+  const vixData = []; let v = 13.2;
+  for (let i = 0; i < 60; i++) {
+    v = v + (Math.sin(i / 8) * 0.4) + (i > 40 ? 0.22 : 0.03) + (Math.random() - 0.5) * 0.55;
+    vixData.push(Math.max(11, Math.round(v * 10) / 10));
+  }
+  vixData[vixData.length - 1] = 21.4;
+  new Chart(document.getElementById('vixChart'), {
+    type: 'line',
+    data: { labels: daysAgoLabels(60),
+            datasets: [{ data: vixData, borderColor: '#e24b4a',
+                         backgroundColor: 'rgba(226,75,74,0.10)', fill: true,
+                         borderWidth: 1.5, tension: 0.3 }] },
+    options: {
+      ...baseOpts,
+      scales: {
+        x: { ...baseOpts.scales.x, ticks: { ...baseOpts.scales.x.ticks, maxTicksLimit: 5 } },
+        y: { ...baseOpts.scales.y, min: 10, max: 32,
+             ticks: { ...baseOpts.scales.y.ticks, stepSize: 5 } }
+      },
+      plugins: { ...baseOpts.plugins, refLines: { lines: [
+        { value: 15, label: 'Complacency', color: 'rgba(74,222,128,0.35)' },
+        { value: 20, label: 'Elevated', color: 'rgba(245,165,36,0.45)' },
+        { value: 30, label: 'Panic', color: 'rgba(226,75,74,0.45)' }
+      ] } }
+    }
+  });
+
+  // Yield curve 2s10s — 90 days, ref line at 0 (inversion threshold)
+  const ycData = []; let y = -22;
+  for (let i = 0; i < 90; i++) {
+    y = y + (i / 90) * 0.5 + (Math.random() - 0.5) * 1.2;
+    ycData.push(Math.round(y * 10) / 10);
+  }
+  ycData[ycData.length - 1] = 14;
+  new Chart(document.getElementById('yieldChart'), {
+    type: 'line',
+    data: { labels: daysAgoLabels(90),
+            datasets: [{ data: ycData, borderColor: '#5b9bf0',
+                         backgroundColor: 'rgba(91,155,240,0.10)', fill: true,
+                         borderWidth: 1.5, tension: 0.3 }] },
+    options: {
+      ...baseOpts,
+      scales: {
+        x: { ...baseOpts.scales.x, ticks: { ...baseOpts.scales.x.ticks, maxTicksLimit: 4 } },
+        y: { ...baseOpts.scales.y, ticks: { ...baseOpts.scales.y.ticks, callback: v => v + 'bp' } }
+      },
+      plugins: { ...baseOpts.plugins, refLines: { lines: [
+        { value: 0, label: 'Inversion', color: 'rgba(255,255,255,0.35)' }
+      ] } }
+    }
+  });
+
+  // Fed funds path — categorical x-axis, no ref line needed (the comparison IS the story)
+  new Chart(document.getElementById('fedChart'), {
+    type: 'line',
+    data: { labels: ['Now', 'Jul', 'Sep', 'Nov', 'Dec', "Mar '27", "Jun '27"],
+            datasets: [
+              { label: 'Today', data: [4.50, 4.55, 4.58, 4.55, 4.50, 4.40, 4.25],
+                borderColor: '#e24b4a', backgroundColor: 'transparent', borderWidth: 2, tension: 0.2 },
+              { label: '1mo ago', data: [4.50, 4.40, 4.25, 4.10, 3.95, 3.75, 3.55],
+                borderColor: '#707070', backgroundColor: 'transparent', borderWidth: 1.5, borderDash: [4, 3], tension: 0.2 }
+            ] },
+    options: {
+      ...baseOpts,
+      scales: {
+        x: { ...baseOpts.scales.x, ticks: { ...baseOpts.scales.x.ticks, autoSkip: false } },
+        y: { ...baseOpts.scales.y, min: 3.4, max: 4.7,
+             ticks: { ...baseOpts.scales.y.ticks, callback: v => v.toFixed(2) + '%' } }
+      }
+    }
+  });
+
+  // CPI — 11 months, ref line at 2% (Fed target)
+  new Chart(document.getElementById('cpiChart'), {
+    type: 'line',
+    data: { labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr'],
+            datasets: [
+              { label: 'Headline',   data: [2.9, 2.8, 2.7, 2.6, 2.7, 2.9, 3.1, 3.2, 3.3, 3.3, 3.8],
+                borderColor: '#e24b4a', borderWidth: 1.8, tension: 0.3, backgroundColor: 'transparent' },
+              { label: 'Core',       data: [3.2, 3.1, 3.0, 2.9, 2.8, 2.7, 2.7, 2.6, 2.6, 2.6, 2.8],
+                borderColor: '#5b9bf0', borderWidth: 1.5, tension: 0.3, backgroundColor: 'transparent' },
+              { label: 'Supercore',  data: [4.0, 3.8, 3.6, 3.4, 3.3, 3.2, 3.2, 3.1, 3.2, 3.3, 3.4],
+                borderColor: '#f5a524', borderWidth: 1.5, borderDash: [3, 3], tension: 0.3, backgroundColor: 'transparent' }
+            ] },
+    options: {
+      ...baseOpts,
+      scales: {
+        x: { ...baseOpts.scales.x, ticks: { ...baseOpts.scales.x.ticks, autoSkip: false, maxTicksLimit: 11 } },
+        y: { ...baseOpts.scales.y, min: 1.5, max: 4.5,
+             ticks: { ...baseOpts.scales.y.ticks, callback: v => v.toFixed(1) + '%' } }
+      },
+      plugins: { ...baseOpts.plugins, refLines: { lines: [
+        { value: 2, label: 'Fed target', color: 'rgba(74,222,128,0.45)' }
+      ] } }
+    }
+  });
+
+  // Credit spreads HY OAS — 90 days, ref lines at 300 (risk-on) and 500 (stress)
+  const credData = []; let c = 310;
+  for (let i = 0; i < 90; i++) {
+    c = c + (i > 60 ? 0.8 : 0.1) + (Math.random() - 0.5) * 2;
+    credData.push(Math.round(c));
+  }
+  credData[credData.length - 1] = 358;
+  new Chart(document.getElementById('creditChart'), {
+    type: 'line',
+    data: { labels: daysAgoLabels(90),
+            datasets: [{ data: credData, borderColor: '#d85a30',
+                         backgroundColor: 'rgba(216,90,48,0.10)', fill: true,
+                         borderWidth: 1.5, tension: 0.3 }] },
+    options: {
+      ...baseOpts,
+      scales: {
+        x: { ...baseOpts.scales.x, ticks: { ...baseOpts.scales.x.ticks, maxTicksLimit: 4 } },
+        y: { ...baseOpts.scales.y, min: 280, max: 420,
+             ticks: { ...baseOpts.scales.y.ticks, callback: v => v + 'bp' } }
+      },
+      plugins: { ...baseOpts.plugins, refLines: { lines: [
+        { value: 300, label: 'Risk-on', color: 'rgba(74,222,128,0.35)' },
+        { value: 400, label: 'Elevated', color: 'rgba(245,165,36,0.40)' }
+      ] } }
+    }
+  });
+
+  // DXY — 90 days, ref line at 100 (psychological level)
+  const dxyData = []; let d = 97.2;
+  for (let i = 0; i < 90; i++) {
+    d = d + (Math.sin(i / 12) * 0.15) + (Math.random() - 0.5) * 0.25;
+    dxyData.push(Math.round(d * 10) / 10);
+  }
+  dxyData[dxyData.length - 1] = 98.4;
+  new Chart(document.getElementById('dxyChart'), {
+    type: 'line',
+    data: { labels: daysAgoLabels(90),
+            datasets: [{ data: dxyData, borderColor: '#a8a8a8',
+                         backgroundColor: 'rgba(168,168,168,0.08)', fill: true,
+                         borderWidth: 1.5, tension: 0.3 }] },
+    options: {
+      ...baseOpts,
+      scales: {
+        x: { ...baseOpts.scales.x, ticks: { ...baseOpts.scales.x.ticks, maxTicksLimit: 4 } },
+        y: { ...baseOpts.scales.y, min: 95, max: 101,
+             ticks: { ...baseOpts.scales.y.ticks, callback: v => v.toFixed(1) } }
+      },
+      plugins: { ...baseOpts.plugins, refLines: { lines: [
+        { value: 100, label: 'Key level', color: 'rgba(255,255,255,0.30)' }
+      ] } }
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
